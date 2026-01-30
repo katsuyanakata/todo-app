@@ -1,0 +1,232 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f4ef;
+  --panel: #ffffff;
+  --ink: #1f1c17;
+  --muted: #6b5f50;
+  --accent: #f6c453;
+  --accent-2: #4a3f33;
+  --border: #e3d9cc;
+  --shadow: 0 18px 40px rgba(31, 28, 23, 0.15);
+  --radius: 18px;
+  font-family: "Space Grotesk", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #fff2d0 0%, var(--bg) 55%, #f1e9dd 100%);
+  color: var(--ink);
+}
+
+.app {
+  width: min(720px, 92vw);
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 36px 36px;
+  border: 1px solid var(--border);
+  animation: floatIn 700ms ease-out;
+}
+
+.app__header {
+  margin-bottom: 28px;
+}
+
+.app__title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.app__subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.composer__input {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  font-size: 1rem;
+  transition: border-color 150ms ease;
+}
+
+.composer__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(246, 196, 83, 0.25);
+}
+
+.composer__button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--accent-2);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.composer__button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(246, 196, 83, 0.3);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filters {
+  display: inline-flex;
+  gap: 8px;
+  background: #fff6dc;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.filters__button {
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.filters__button[aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 6px 14px rgba(31, 28, 23, 0.08);
+}
+
+.controls__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.controls__clear {
+  border: none;
+  background: none;
+  color: var(--accent-2);
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.todo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #fffdf8;
+  animation: fadeIn 300ms ease;
+  cursor: grab;
+}
+
+.todo:active {
+  cursor: grabbing;
+}
+
+.todo input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+.todo__text {
+  font-size: 1rem;
+}
+
+.todo--done .todo__text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.todo--dragging {
+  opacity: 0.5;
+}
+
+.todo--dragover {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+}
+
+.todo__delete {
+  border: none;
+  background: none;
+  color: var(--accent-2);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 28px 22px;
+  }
+
+  .composer {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
